@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Views Booster</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#0f2027,#2c5364);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  padding: 15px;
+  font-size: 22px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+}
+
+/* HERO */
+.hero {
+  padding: 50px;
+}
+.hero h1 {
+  font-size: 38px;
+}
+.counter {
+  font-size: 28px;
+  color: #00ffcc;
+}
+
+/* CARDS */
+.pricing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 15px;
+  width: 170px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+.card:hover {
+  transform: scale(1.1);
+}
+
+button {
+  padding: 10px;
+  border: none;
+  background: linear-gradient(45deg,#ff00cc,#3333ff);
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* PAYMENT */
+.payment img {
+  width: 220px;
+}
+
+/* FORM */
+input, select {
+  padding: 10px;
+  margin: 10px;
+  width: 80%;
+  border-radius: 10px;
+  border: none;
+}
+
+.submit {
+  background: #00ffcc;
+}
+
+/* FLOAT */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav>🚀 Instagram Views Booster</nav>
+
+<div class="hero">
+  <h1>Boost Your Views 🚀</h1>
+  <p>Live Views Delivered:</p>
+  <div class="counter" id="counter">1000</div>
+</div>
+
+<div class="pricing">
+  <div class="card"><h3>5K</h3><p>₹30</p><button onclick="setPlan('5K ₹30')">Buy</button></div>
+  <div class="card"><h3>10K</h3><p>₹60</p><button onclick="setPlan('10K ₹60')">Buy</button></div>
+  <div class="card"><h3>20K</h3><p>₹120</p><button onclick="setPlan('20K ₹120')">Buy</button></div>
+  <div class="card"><h3>50K</h3><p>₹300</p><button onclick="setPlan('50K ₹300')">Buy</button></div>
+</div>
+
+<div class="payment">
+  <h2>Scan & Pay</h2>
+  <img src="qr.jpg">
+  <p>UPI: 7052109743@superyes</p>
+</div>
+
+<form onsubmit="sendOrder(event)">
+  <h2>Order Now</h2>
+  <input type="text" id="name" placeholder="Your Name" required><br>
+  <input type="text" id="link" placeholder="Instagram Link" required><br>
+
+  <select id="plan" required>
+    <option value="">Select Package</option>
+    <option>5K ₹30</option>
+    <option>10K ₹60</option>
+    <option>20K ₹120</option>
+    <option>50K ₹300</option>
+  </select><br>
+
+  <input type="submit" value="Order on WhatsApp" class="submit">
+</form>
+
+<div class="whatsapp" onclick="whatsapp()">💬</div>
+
+<script>
+// COUNTER ANIMATION
+let count = 1000;
+setInterval(() => {
+  count += Math.floor(Math.random()*50);
+  document.getElementById("counter").innerText = count;
+}, 1000);
+
+// SELECT PLAN
+function setPlan(plan) {
+  document.getElementById("plan").value = plan;
+  window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
+}
+
+// SEND ORDER
+function sendOrder(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let link = document.getElementById("link").value;
+  let plan = document.getElementById("plan").value;
+
+  let msg = `Name: ${name}\nLink: ${link}\nPackage: ${plan}`;
+  let url = "https://wa.me/917052109743?text=" + encodeURIComponent(msg);
+
+  window.open(url, "_blank");
+}
+
+// WHATSAPP BUTTON
+function whatsapp() {
+  window.open("https://wa.me/917052109743", "_blank");
+}
+</script>
+
+</body>
+</html>
